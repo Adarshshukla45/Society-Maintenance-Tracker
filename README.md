@@ -222,18 +222,4 @@ SMTP_PASS=your_smtp_password
 SMTP_FROM=noreply@yourdomain.com
 ```
 
-### 2. Deployment on Render / Railway / Heroku
-To deploy this project to an external full-stack Node container provider:
-1.  **Repository Setup**: Push this complete codebase to a Git repository (GitHub / GitLab).
-2.  **Service Type**: Create a new **Web Service** on Render or Railway.
-3.  **Build Command**: Configure the service to execute:
-    ```bash
-    npm run build
-    ```
-    *This runs `vite build` to bundle the React frontend, and bundles the Node server.ts file into `dist/server.cjs` via esbuild.*
-4.  **Start Command**: Configure the service to execute:
-    ```bash
-    npm run start
-    ```
-    *This launches the compiled Node server on port 3000.*
-5.  **Environment Variables**: Input your production `JWT_SECRET` and SMTP mail credentials in the host's environment settings panel.
+
