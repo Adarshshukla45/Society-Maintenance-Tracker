@@ -34,110 +34,6 @@ A production-ready, highly polished, and fully responsive **MERN Stack** Society
 
 ---
 
-## 🗄️ MongoDB Database Schemas (Production Mongoose)
-
-Below are the exact database schema structures mapped to Mongoose models for a production MongoDB deployment:
-
-### 1. User Model
-```typescript
-import mongoose, { Schema, Document } from 'mongoose';
-
-export interface IUserModel extends Document {
-  name: string;
-  email: string;
-  passwordHash: string;
-  role: 'resident' | 'admin';
-  flatNumber?: string;
-  phoneNumber?: string;
-  createdAt: Date;
-}
-
-const UserSchema = new Schema<IUserModel>({
-  name: { type: String, required: true },
-  email: { type: String, required: true, unique: true, lowercase: true },
-  passwordHash: { type: String, required: true },
-  role: { type: String, enum: ['resident', 'admin'], default: 'resident' },
-  flatNumber: { type: String },
-  phoneNumber: { type: String },
-  createdAt: { type: Date, default: Date.now }
-});
-
-export const UserModel = mongoose.model<IUserModel>('User', UserSchema);
-```
-
-### 2. Complaint Model (Workflow Lifecycle + Status History)
-```typescript
-import mongoose, { Schema, Document } from 'mongoose';
-
-export interface IComplaintModel extends Document {
-  title: string;
-  description: string;
-  category: 'Plumbing' | 'Electrical' | 'Security' | 'Cleanliness' | 'Carpentry' | 'Others';
-  photo?: string;
-  status: 'Open' | 'In Progress' | 'Resolved';
-  priority: 'Low' | 'Medium' | 'High';
-  createdBy: mongoose.Types.ObjectId;
-  createdByName: string;
-  flatNumber: string;
-  statusHistory: Array<{
-    status: string;
-    note?: string;
-    actorName: string;
-    timestamp: Date;
-  }>;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-const ComplaintSchema = new Schema<IComplaintModel>({
-  title: { type: String, required: true },
-  description: { type: String, required: true },
-  category: { type: String, required: true, enum: ['Plumbing', 'Electrical', 'Security', 'Cleanliness', 'Carpentry', 'Others'] },
-  photo: { type: String }, // Base64 image payload or Cloudinary secure URL
-  status: { type: String, required: true, enum: ['Open', 'In Progress', 'Resolved'], default: 'Open' },
-  priority: { type: String, required: true, enum: ['Low', 'Medium', 'High'], default: 'Medium' },
-  createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
-  createdByName: { type: String, required: true },
-  flatNumber: { type: String, required: true },
-  statusHistory: [{
-    status: { type: String, required: true },
-    note: { type: String },
-    actorName: { type: String, required: true },
-    timestamp: { type: Date, default: Date.now }
-  }],
-  createdAt: { type: Date, default: Date.now },
-  updatedAt: { type: Date, default: Date.now }
-});
-
-export const ComplaintModel = mongoose.model<IComplaintModel>('Complaint', ComplaintSchema);
-```
-
-### 3. Notice Board Model
-```typescript
-import mongoose, { Schema, Document } from 'mongoose';
-
-export interface INoticeModel extends Document {
-  title: string;
-  content: string;
-  isImportant: boolean;
-  createdBy: mongoose.Types.ObjectId;
-  createdByName: string;
-  createdAt: Date;
-}
-
-const NoticeSchema = new Schema<INoticeModel>({
-  title: { type: String, required: true },
-  content: { type: String, required: true },
-  isImportant: { type: Boolean, default: false },
-  createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
-  createdByName: { type: String, required: true },
-  createdAt: { type: Date, default: Date.now }
-});
-
-export const NoticeModel = mongoose.model<INoticeModel>('Notice', NoticeSchema);
-```
-
----
 
 ## ⚡ REST API Documentation
 
@@ -174,15 +70,6 @@ A maintenance complaint is not a static state, but a dynamic, multi-actor workfl
 
 By nesting this timeline directly inside the parent complaint, we achieve high-efficiency reads, avoiding expensive table joins. On the client-side, this list is rendered in chronological order as a micro-animated vertical timeline. This ensures total transparency for residents monitoring their tickets.
 
-### 2. Overdue SLA Detection (Dynamic Thresholding)
-SLA compliance is calculated dynamically at query time rather than being hardcoded. The system uses a centralized database parameter: `settings.overdueThresholdDays` (defaulting to 5 days, but configurable on-the-fly by administrators in their dashboard settings panel).
-
-During complaint queries, the backend evaluates complaints whose status is not yet `'Resolved'`. It computes the duration elapsed since `createdAt`:
-$$\text{Days Open} = \left\lceil \frac{\text{Current Time} - \text{Created At}}{1000 \times 60 \times 60 \times 24} \right\rceil$$
-If $\text{Days Open} > \text{SLA Threshold}$, the backend injects an active `isOverdue: true` boolean field. On the admin dashboard:
-*   Overdue items are sorted using a multi-tiered comparison algorithm that positions all **SLA Overdue** complaints at the absolute top of the queue.
-*   Priority weightings (*High*, *Medium*, *Low*) are evaluated next, followed by creation timestamps.
-*   This sorting guarantees that overdue complaints are never lost beneath newer tickets.
 
 ### 3. File & Photo Attachment Handling
 To make raising a complaint smooth inside sandboxed environments (such as browser iframes), the application supports binary image uploading. 
