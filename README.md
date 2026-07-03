@@ -207,19 +207,5 @@ Automating communication keeps residents updated without administrative overhead
 
 ---
 
-## 🚀 Deployment Instructions
-
-### 1. Preparing the Environment Variable Declarations
-Create a `.env` file in the root directory (based on `.env.example`):
-```env
-PORT=3000
-NODE_ENV=production
-JWT_SECRET=specify_a_strong_random_secret_here
-SMTP_HOST=smtp.mailgun.org
-SMTP_PORT=587
-SMTP_USER=your_smtp_username
-SMTP_PASS=your_smtp_password
-SMTP_FROM=noreply@yourdomain.com
-```
 
 
