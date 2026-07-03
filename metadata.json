@@ -1,0 +1,6 @@
+{
+  "name": "Society Maintenance Tracker",
+  "description": "A comprehensive MERN stack platform for apartment societies to track maintenance complaints, notices, status history, and overdue flags.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

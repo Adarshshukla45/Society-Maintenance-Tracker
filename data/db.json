@@ -1,0 +1,132 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "name": "Admin Manager",
+      "email": "admin@society.com",
+      "role": "admin",
+      "phoneNumber": "+15551234",
+      "createdAt": "2026-07-01T13:35:10.895Z"
+    },
+    {
+      "id": "resident-1",
+      "name": "John Doe",
+      "email": "resident@society.com",
+      "role": "resident",
+      "flatNumber": "B-402",
+      "phoneNumber": "+15559876",
+      "createdAt": "2026-07-01T13:35:10.898Z"
+    },
+    {
+      "name": "adarsh shukla",
+      "email": "adarshshuklajjk@gmail.com",
+      "role": "resident",
+      "flatNumber": "333",
+      "id": "usr_f7sdk2yox",
+      "createdAt": "2026-07-01T13:38:13.256Z"
+    }
+  ],
+  "passwords": {
+    "admin-1": "$2a$10$O94D7x67B7WvLgA8YFvLXeRErX0977N9A4IofHpx2.77n.R8/uF6.",
+    "resident-1": "$2a$10$WqBqX6eO5zG4i9qN17w03enH0yH7m3CgC9O4z9lTox3.Uu16I6yQ.",
+    "usr_f7sdk2yox": "$2b$10$L9nDCPIYdFPnGovqEHDccul6CPQFwYriZDO9ZqBnBbi9ay54ckZWe"
+  },
+  "complaints": [
+    {
+      "id": "comp-1",
+      "title": "Water Leakage in Kitchen Ceiling",
+      "description": "There is water dripping from the kitchen ceiling, possibly from flat B-502. It is starting to damage the cabinets.",
+      "category": "Plumbing",
+      "status": "In Progress",
+      "priority": "High",
+      "createdBy": "resident-1",
+      "createdByName": "John Doe",
+      "flatNumber": "B-402",
+      "statusHistory": [
+        {
+          "id": "hist-1",
+          "status": "Open",
+          "note": "Complaint raised",
+          "actorName": "John Doe",
+          "timestamp": "2026-06-29T13:35:10.898Z"
+        },
+        {
+          "id": "hist-2",
+          "status": "In Progress",
+          "note": "Plumber assigned to inspect the leakage.",
+          "actorName": "Admin Manager",
+          "timestamp": "2026-06-30T13:35:10.898Z"
+        }
+      ],
+      "createdAt": "2026-06-29T13:35:10.898Z",
+      "updatedAt": "2026-06-30T13:35:10.898Z"
+    },
+    {
+      "id": "comp-2",
+      "title": "Elevator B Button Malfunction",
+      "description": "The button for ground floor in Elevator B is not responding. Residents are stuck waiting.",
+      "category": "Electrical",
+      "status": "Open",
+      "priority": "Medium",
+      "createdBy": "resident-1",
+      "createdByName": "John Doe",
+      "flatNumber": "B-402",
+      "statusHistory": [
+        {
+          "id": "hist-3",
+          "status": "Open",
+          "note": "Reported Ground floor button issues.",
+          "actorName": "John Doe",
+          "timestamp": "2026-07-01T01:35:10.898Z"
+        }
+      ],
+      "createdAt": "2026-07-01T01:35:10.898Z",
+      "updatedAt": "2026-07-01T01:35:10.898Z"
+    },
+    {
+      "id": "comp-overdue-demo",
+      "title": "Main Entrance Security Light Broken",
+      "description": "The main gate floodlight has been flickering and is now completely out. Security hazard at night.",
+      "category": "Security",
+      "status": "Open",
+      "priority": "High",
+      "createdBy": "resident-1",
+      "createdByName": "John Doe",
+      "flatNumber": "B-402",
+      "statusHistory": [
+        {
+          "id": "hist-4",
+          "status": "Open",
+          "note": "Main entrance security gate lighting down.",
+          "actorName": "John Doe",
+          "timestamp": "2026-06-23T13:35:10.898Z"
+        }
+      ],
+      "createdAt": "2026-06-23T13:35:10.898Z",
+      "updatedAt": "2026-06-23T13:35:10.898Z"
+    }
+  ],
+  "notices": [
+    {
+      "id": "notice-1",
+      "title": "Scheduled Power Outage for Maintenance",
+      "content": "Dear Residents, please note there will be a scheduled power outage on Saturday from 10:00 AM to 02:00 PM for lift maintenance and generator servicing.",
+      "isImportant": true,
+      "createdBy": "admin-1",
+      "createdByName": "Admin Manager",
+      "createdAt": "2026-06-30T13:35:10.898Z"
+    },
+    {
+      "id": "notice-2",
+      "title": "Annual Society General Meeting (AGM)",
+      "content": "The Annual Society General Meeting will be held in the Club House on Sunday, July 15th at 5:00 PM. All members are requested to attend.",
+      "isImportant": false,
+      "createdBy": "admin-1",
+      "createdByName": "Admin Manager",
+      "createdAt": "2026-06-27T13:35:10.898Z"
+    }
+  ],
+  "settings": {
+    "overdueThresholdDays": 5
+  }
+}
