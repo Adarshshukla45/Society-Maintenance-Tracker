@@ -10,24 +10,24 @@ A production-ready, highly polished, and fully responsive **MERN Stack** Society
 ├── data/
 │   └── db.json               # Lightweight, file-persistent local database (live evaluation)
 ├── server/
-│   ├── db.ts                 # Database adapter with local-JSON storage and production Mongoose mappings
-│   └── mailer.ts             # Nodemailer dispatcher with grace-full console logging fallbacks
+│   ├── db.js                 # Database adapter with local-JSON storage and production Mongoose mappings
+│   └── mailer.js             # Nodemailer dispatcher with grace-full console logging fallbacks
 ├── src/
 │   ├── components/
-│   │   ├── AdminDashboard.tsx   # Admin dashboard: statistics, gauges, search filters, and SLA controls
-│   │   ├── AuthScreen.tsx       # Secure registration and login panel with prefilled demo credentials
-│   │   ├── ComplaintForm.tsx    # Drag-and-drop file uploader and validator to submit maintenance tickets
-│   │   ├── Navbar.tsx           # Global navigation with theme selectors and session controls
-│   │   ├── NoticeBoard.tsx      # Announcements timeline with pinned notices and deletion workflows
-│   │   ├── ProfileEditor.tsx    # User display coordinate editor
-│   │   └── Toast.tsx            # Micro-animated toast alerts
+│   │   ├── AdminDashboard.jsx   # Admin dashboard: statistics, gauges, search filters, and SLA controls
+│   │   ├── AuthScreen.jsx       # Secure registration and login panel with prefilled demo credentials
+│   │   ├── ComplaintForm.jsx    # Drag-and-drop file uploader and validator to submit maintenance tickets
+│   │   ├── Navbar.jsx           # Global navigation with theme selectors and session controls
+│   │   ├── NoticeBoard.jsx      # Announcements timeline with pinned notices and deletion workflows
+│   │   ├── ProfileEditor.jsx    # User display coordinate editor
+│   │   └── Toast.jsx            # Micro-animated toast alerts
 │   ├── context/
-│   │   └── AuthContext.tsx      # React Context engine coordinating sessions, tokens, and storage
-│   ├── App.tsx                  # Master routing orchestrator and layout manager
+│   │   └── AuthContext.jsx      # React Context engine coordinating sessions, tokens, and storage
+│   ├── App.jsx                  # Master routing orchestrator and layout manager
 │   ├── index.css                # Global Tailwind CSS configurations and Google Font definitions
-│   ├── main.tsx                 # Core application entrypoint
-│   └── types.ts                 # Shared system interfaces and TypeScript definitions
-├── server.ts                 # Main full-stack Express REST API endpoints and Vite dev-server compiler
+│   ├── main.jsx                 # Core application entrypoint
+│   └── types.js                 # Shared system interfaces and TypeScript definitions
+├── server.js                 # Main full-stack Express REST API endpoints and Vite dev-server compiler
 ├── package.json              # System configuration and compilation commands
 └── tsconfig.json             # TypeScript project compiler directives
 ```
